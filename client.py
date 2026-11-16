@@ -1,3 +1,5 @@
+from unittest import case
+
 import server
 
 while True:
@@ -27,3 +29,9 @@ while True:
         case "rm":
 
         case "help":
+
+        case "exit":
+            return "Goodbye"
+        case _:
+            print(f"Unknown command: {command}\n use the 'help' command to see what "
+                  f"the available commands are")
