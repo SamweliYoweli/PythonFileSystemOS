@@ -1,37 +1,83 @@
-from unittest import case
-
 import server
 
-while True:
-    user_input = input("File System> ")
+class Client:
+    def __init__(self, filesystem):
+        self.filesystem = filesystem
 
-    # I'm getting the command that the user enters to be in a list
-    # form so that it's easier to handle
-    command = user_input.split()
+    def run(self):
+        while True:
+            user_input = input("File System> ")
 
-    match command:
-        case "mkdir":
+            # I'm getting the command that the user enters to be in a list
+            # form so that it's easier to handle
+            command = user_input.split()
 
-        case "create":
+            match command[0]:
+             case "mkdir":
+                 if len(command) < 2:
+                     print("Use: mkdir <dir>")
+                 else:
+                    self.filesystem.mkdir(command[1])
 
-        case "write":
+             case "create":
+                 if len(command) < 2:
+                     print("Use: create <file>")
+                 else:
+                    self.filesystem.create(command[1])
 
-        case "read":
+             case "write":
+                 if len(command) < 3:
+                     print("Use: write <file> <text>")
+                 else:
+                    filename = command[1]
+                    content = " ".join(command[2:])
+                    self.filesystem.write(filename, content)
+             case "read":
+                 if len(command) < 2:
+                     print("Use: read <file>")
+                 else:
+                    self.filesystem.read(command[1])
 
-        case "ls":
+             case "ls":
+                self.filesystem.ls()
 
-        case "pwd":
+             case "cd":
+                 if len(command) < 2:
+                     print("Use: cd <dir>")
+                 else:
+                     self.filesystem.cd(command[1])
 
-        case "mv":
+             case "pwd":
+                 self.filesystem.pwd()
 
-        case "cp":
+             case "mv":
+                 if len(command) < 3:
+                     print("Use: mv <source> <destination>")
+                 else:
+                     self.filesystem.mv(command[1], command[2])
 
-        case "rm":
+             case "cp":
+                 self.filesystem.cp(command[1], command[2])
 
-        case "help":
+             case "rm":
+                 self.filesystem.rm(command[1])
 
-        case "exit":
-            return "Goodbye"
-        case _:
-            print(f"Unknown command: {command}\n use the 'help' command to see what "
-                  f"the available commands are")
+             case "help":
+                 print("Here are all the commands available to use and how to use them:"
+                       "\nmkdir <dir>\n"
+                       "create <file>\n"
+                       "write <file> <text>\n"
+                       "read <file>\n"
+                       "ls [dir]\n"
+                       "cd <dir>\n"
+                       "pwd\n"
+                       "mv <source> <destination>\n"
+                       "cp <source> <destination>\n"
+                       "rm [-r] <path>\n"
+                       "quit\n")
+
+             case "quit":
+                break
+             case _:
+                print(f"Unknown command: {command}\n use the 'help' command to see what "
+                    f"the available commands are")
