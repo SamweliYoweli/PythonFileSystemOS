@@ -1,10 +1,6 @@
 import shutil
 from pathlib import Path
 
-# This is now the default root directory
-ROOT_DIR = Path(__file__).parent / "storage"
-ROOT_DIR.mkdir(exist_ok=True)
-
 class FileSystem:
     # method to initalize the file system with the root directory
     def __init__(self, root_dir):

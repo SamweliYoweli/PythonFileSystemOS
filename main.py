@@ -12,11 +12,13 @@ parser.add_argument( "--root", type=Path, default=DEFAULT_ROOT, help="Set the ro
 args = parser.parse_args()
 
 # Getting the absolute path of the root directory
-root_dir = args.root.expanduser().resove()
+root_dir = args.root.expanduser().resolve()
 
+# Making sure the root directory exists
+root_dir.mkdir(parents=True, exist_ok=True)
 
 # Intializing the filesystem and client
-filesystem = FileSystem("storage")
+filesystem = FileSystem(root_dir)
 client = Client(filesystem)
 
 client.run()
