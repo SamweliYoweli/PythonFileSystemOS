@@ -1,5 +1,3 @@
-import server
-
 class Client:
     def __init__(self, filesystem):
         self.filesystem = filesystem

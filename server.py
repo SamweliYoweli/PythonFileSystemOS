@@ -1,6 +1,10 @@
+import socket
 import shutil
+from protocol import send_message, receive_message
 from pathlib import Path
 
+
+# region File commands
 class FileSystem:
     # method to initalize the file system with the root directory
     def __init__(self, root_dir):
@@ -21,7 +25,7 @@ class FileSystem:
     def mkdir(self, name):
         new_dir = self.get_safe_path(name)
         new_dir.mkdir()
-        print(f"Directory created: {name}")
+        return(f"Directory created: {name}")
 
     # Create an empty file
     def create(self, filename):
@@ -30,7 +34,7 @@ class FileSystem:
         # Create the file if it doesn't already exist
         file_path.touch(exist_ok=False)
 
-        print(f"File created: {filename}")
+        return(f"File created: {filename}")
 
     # write to a file
     # write needs to be fixed a little bit
@@ -38,26 +42,24 @@ class FileSystem:
         file_path = self.get_safe_path(filename)
 
         file_path.write_text(content, encoding="utf-8")
-        print(f"File written: {filename}")
+        return f"File written: {filename}"
 
     # Read a file
     def read(self, filename):
         file_path = self.get_safe_path(filename)
 
-        content = file_path.read_text(encoding="utf-8")
-        print(content)
+        return file_path.read_text(encoding="utf-8")
 
     # list the directory context
     def ls(self):
-        directory = self.get_safe_path(".")
+        directory = self.get_safe_path("")
 
         if not directory.is_dir():
             raise NotADirectoryError("Current location is not a directory")
 
         # iterating through the current directory and
         # getting the file names or each
-        for item in directory.iterdir():
-            print(item.name)
+        return "\n".join(item.name for item in directory.iterdir())
 
     # change directory
     def cd(self, path):
@@ -71,14 +73,16 @@ class FileSystem:
 
         self.current_dir = new_path
 
+        return f"Changed directory to {self.pwd()}"
+
     # Display working directory
     def pwd(self):
-        current_path = self.get_safe_path(".").relative_to(self.root_dir)
+        current_path = self.get_safe_path("").relative_to(self.root_dir)
 
-        if current_path == Path("."):
-            print("/")
+        if current_path == Path(""):
+            return "/"
         else:
-            print("/"+ current_path.as_posix())
+            return "/" + current_path.as_posix()
 
     # Move or rename files
     def mv(self, source, destination):
@@ -98,7 +102,7 @@ class FileSystem:
             raise FileExistsError("Destination already exists")
 
         source_path.rename(destination_path)
-        print(f"Moved {source} to {destination}")
+        return f"Moved {source} to {destination}"
 
     # Copy files and directories
     def cp(self, source, destination):
@@ -126,7 +130,7 @@ class FileSystem:
         elif source_path.is_dir():
             shutil.copytree(source_path, destination_path)
 
-        print(f"Copied {source} to {destination}")
+        return f"Copied {source} to {destination}"
 
     # Delete files and directories
     def rm(self, name):
@@ -144,9 +148,115 @@ class FileSystem:
         elif target.is_dir():
             shutil.rmtree(target)
 
-        print(f"Deleted: {name}")
+        return f"Deleted: {name}"
+
+ # endregion
+
+# region FileSystemServer
+class FileSystemServer:
+    def __init__(self, host, port, root_dir):
+        self.host = host
+        self.port = port
+        self.root_dir = Path(root_dir).resolve()
+
+        self.root_dir.mkdir(parents=True, exist_ok=True)
+
+    # Handle the commands that get received form the client
+    def handle_command(self, filesystem, request):
+
+        command = request.get("command")
+        arguments = request.get("arguments",[])
+
+        commands = {
+            "mkdir": filesystem.mkdir,
+            "create": filesystem.create,
+            "write": filesystem.write,
+            "read": filesystem.read,
+            "ls": filesystem.ls,
+            "cd": filesystem.cd,
+            "pwd": filesystem.pwd,
+            "mv": filesystem.mv,
+            "cp": filesystem.cp,
+            "rm": filesystem.rm
+        }
+
+        if command not in commands:
+            return {
+                "success": False,
+                "error": f"Unknown comand {command}"
+            }
+
+        try:
+            # Dynamically calling the appropriate filesystem method
+            # to use when the server receives a command, using the
+            # arguments
+            result = commands[command](*arguments)
+
+            return {
+                "Success": True,
+                "message": result or "Command completed successfully"
+            }
+        except (OSError, ValueError, TypeError) as error:
+            return {
+                "Success": False,
+                "error": str(error)
+            }
+
+    # Handling an individual client connection
+    def handle_client(self, client_socket, client_address):
+
+        print(f"Client connected: {client_address}")
+
+        # Each client gets its won filesystem instance
+        filesystem = FileSystem(self.root_dir)
+
+        try:
+            while True:
+                request = receive_message(client_socket)
+
+                if request is None:
+                    break
+                response = self.handle_command(filesystem, request)
+
+                send_message(client_socket, response)
+
+        except (ConnectionError, OSError) as error:
+            print(f"Client connect ended: {error}")
+
+        finally:
+            client_socket.close()
+            print(f"Client disconnected: {client_address}")
+
+    # Start the TCP server
+    def start(self):
+
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_socket:
+
+            server_socket.setsockopt(
+                socket.SOL_SOCKET,
+                socket.SO_REUSEADDR,
+                1
+            )
+
+            server_socket.bind((self.host, self.port))
+            server_socket.listen()
+
+            print(f"Server listening on {self.host}: {self.port}")
+            print(f"Export root: {self.root_dir}")
+
+            while True:
+
+                client_socket, client_address = server_socket.accept()
+
+                self.handle_client(client_socket, client_address)
 
 
 
+# endregion
 
-    # Semaphore functionality
+
+# region Readers-Writers With Semaphores
+
+
+
+# endregion
