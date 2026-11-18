@@ -193,12 +193,12 @@ class FileSystemServer:
             result = commands[command](*arguments)
 
             return {
-                "Success": True,
-                "message": result or "Command completed successfully"
+                "success": True,
+                "message": result
             }
         except (OSError, ValueError, TypeError) as error:
             return {
-                "Success": False,
+                "success": False,
                 "error": str(error)
             }
 

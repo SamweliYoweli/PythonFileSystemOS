@@ -1,115 +1,167 @@
+import socket
+import shlex
+from protocol import send_message, receive_message
+
 class Client:
-    def __init__(self, filesystem):
-        self.filesystem = filesystem
+    def __init__(self, host, port):
+        self.host = host
+        self.port = port
+        self.client_socket = None
+
+    def send_command(self, command, arguments):
+        request = {
+            "command": command,
+            "arguments": arguments
+        }
+
+        send_message(self.client_socket, request)
+
+        response = receive_message(self.client_socket)
+
+        if response is None:
+            raise ConnectionError("Server disconnected")
+
+        if response["success"]:
+            print(response.get("message", ""))
+        else:
+            print(f"Error: {response['error']}")
 
     def run(self):
-        while True:
             try:
-                user_input = input("File System> ")
-            except EOFError:
-                print("\nInput stream closed. Exiting.")
-                break
-            except KeyboardInterrupt:
-                print("\nExiting.")
-                break
+                # Establishing the connection to the server
+                self.client_socket = socket.socket(
+                    socket.AF_INET,
+                    socket.SOCK_STREAM
+                )
 
-            # I'm getting the command that the user enters to be in a list
-            # form so that it's easier to handle
-            command = user_input.split()
+                self.client_socket.connect((self.host, self.port))
 
-            if not command:
-                continue
-            try:
-                match command[0]:
-                 case "mkdir":
-                     if len(command) < 2:
-                         print("Use: mkdir <dir>")
-                     else:
-                        self.filesystem.mkdir(command[1])
+                print("Connected to the file system server.")
 
-                 case "create":
-                     if len(command) < 2:
-                         print("Use: create <file>")
-                     else:
-                        self.filesystem.create(command[1])
+                while True:
+                    try:
+                        user_input = input("File System> ")
+                    except EOFError:
+                        print("\nInput stream closed. Exiting.")
+                        break
+                    except KeyboardInterrupt:
+                        print("\nExiting.")
+                        break
 
-                 case "write":
-                     if len(command) < 3:
-                         print("Use: write <file> <text>")
-                     else:
-                        filename = command[1]
-                        content = " ".join(command[2:])
-                        self.filesystem.write(filename, content)
-                 case "read":
-                     if len(command) < 2:
-                         print("Use: read <file>")
-                     else:
-                        self.filesystem.read(command[1])
+                    # I'm getting the command that the user enters to be in a list
+                    # form so that it's easier to handle
 
-                 case "ls":
-                    self.filesystem.ls()
+                    try:
+                        command = shlex.split(user_input)
 
-                 case "cd":
-                     if len(command) < 2:
-                         print("Use: cd <dir>")
-                     else:
-                         self.filesystem.cd(command[1])
+                    except ValueError as error:
+                        print(f"Invalid command: {error}")
+                        continue
 
-                 case "pwd":
-                     self.filesystem.pwd()
+                    if not command:
+                        continue
 
-                 case "mv":
-                     if len(command) < 3:
-                         print("Use: mv <source> <destination>")
-                     else:
-                         self.filesystem.mv(command[1], command[2])
+                    try:
+                        match command[0]:
 
-                 case "cp":
-                     if len(command) < 3:
-                         print("Use: cp <source> <destination>")
-                     else:
-                         self.filesystem.cp(command[1], command[2])
+                         case "mkdir":
+                             if len(command) != 2:
+                                 print("Use: mkdir <dir>")
+                             else:
+                                self.send_command(command[0], command[1:])
 
-                 case "rm":
-                     if len(command) < 2:
-                         print("Use: rm <path> or rm <file>")
-                     else:
-                         self.filesystem.rm(command[1])
+                         case "create":
+                             if len(command) < 2:
+                                 print("Use: create <file>")
+                             else:
+                                self.send_command(command[0],command[1:])
 
-                 case "help":
-                     print("Here are all the commands available to use and how to use them:"
-                           "\nmkdir <dir>\n"
-                           "create <file>\n"
-                           "write <file> <text>\n"
-                           "read <file>\n"
-                           "ls [dir]\n"
-                           "cd <dir>\n"
-                           "pwd\n"
-                           "mv <source> <destination>\n"
-                           "cp <source> <destination>\n"
-                           "rm [-r] <path>\n"
-                           "quit\n")
+                         case "write":
+                             if len(command) < 3:
+                                 print("Use: write <file> <text>")
+                             else:
+                                filename = command[1]
+                                content = " ".join(command[2:])
+                                self.send_command(
+                                    "write",
+                                    [filename, content]
+                                )
 
-                 case "quit":
-                    break
-                 case _:
-                    print(f"Unknown command: {command}\n use the 'help' command to see what "
-                        f"the available commands are")
-            except FileNotFoundError:
-                print("Error: Path does not exist.")
+                         case "read":
+                             if len(command) != 2:
+                                 print("Use: read <file>")
+                             else:
+                                self.send_command(command[0], command[1:])
 
-            except FileExistsError:
-                print("Error: Path already exists.")
+                         case "ls":
+                             if len(command) != 1:
+                                 print("Use: ls")
+                             else:
+                                self.send_command(command[0], [])
 
-            except PermissionError as error:
-                print(f"Error: {error}")
+                         case "cd":
+                             if len(command) != 2:
+                                 print("Use: cd <dir>")
+                             else:
+                                 self.send_command(command[0],command[1:])
 
-            except IsADirectoryError:
-                print("Error: Expected a file, but found a directory.")
+                         case "pwd":
+                             if len(command) != 1:
+                                 print("Use: pwd")
+                             else:
+                                self.send_command(command[0], [])
 
-            except NotADirectoryError:
-                print("Error: Expected a directory, but found a file.")
+                         case "mv":
+                             if len(command) != 3:
+                                 print("Use: mv <source> <destination>")
+                             else:
+                                 self.send_command(command[0], command[1:])
+
+                         case "cp":
+                             if len(command) != 3:
+                                 print("Use: cp <source> <destination>")
+                             else:
+                                 self.send_command(command[0], command[1:])
+
+                         case "rm":
+                             if len(command) != 2:
+                                 print("Use: rm <path> or rm <file>")
+                             else:
+                                 self.send_command(command[0],command[1:])
+
+                         case "help":
+                             print("Available ocmmands and how to use them:\n"
+                                   "mkdir <dir>\n"
+                                   "create <file>\n"
+                                   "write <file> <text>\n"
+                                   "read <file>\n"
+                                   "ls [dir]\n"
+                                   "cd <dir>\n"
+                                   "pwd\n"
+                                   "mv <source> <destination>\n"
+                                   "cp <source> <destination>\n"
+                                   "rm [-r] <path>\n"
+                                   "quit\n")
+
+                         case "quit":
+                             print("Disconnecting from server.")
+                             break
+                         case _:
+                            print(f"Unknown command: {command[0]}\n use the 'help' command to see what "
+                                f"the available commands are")
+
+                    except (ConnectionError, OSError) as error:
+                        print(f"Filesystem error: {error}")
+                        break
+
+            except ConnectionError:
+                print("Unable to connect. Is the server running?")
 
             except OSError as error:
-                print(f"Filesystem error: {error}")
+                print(f"Socket error: {error}")
+
+            finally:
+                if self.client_socket is not None:
+                    self.client_socket.close()
+
 

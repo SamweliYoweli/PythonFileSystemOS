@@ -19,6 +19,6 @@ root_dir.mkdir(parents=True, exist_ok=True)
 
 # Intializing the filesystem and client
 filesystem = FileSystem(root_dir)
-client = Client(filesystem)
+client = Client("127.0.0.1",5000)
 
 client.run()
