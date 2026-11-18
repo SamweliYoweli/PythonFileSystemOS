@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="31be3b62-8c6d-4717-9d1a-49874d63bcfc" name="Changes" comment="Added user decision on what root directory they want to use.">
+      <change afterPath="$PROJECT_DIR$/protocol.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_client.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client.py" beforeDir="false" afterPath="$PROJECT_DIR$/client.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server.py" beforeDir="false" afterPath="$PROJECT_DIR$/server.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;SamweliYoweli&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/SamweliYoweli/PythonFileSystemOS.git&quot;,
+    &quot;accountId&quot;: &quot;3ae93afa-24ad-440e-8e32-32953852d000&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.4205030278533577" />
+      <entry key="MS500" value="2.361359713787216" />
+      <entry key="S2" value="6.634738192829847" />
+      <entry key="S5" value="13.343639388969901" />
+      <entry key="S10" value="21.91811605042119" />
+      <entry key="S30" value="37.858664456840515" />
+      <entry key="S60" value="52.10960852205616" />
+      <entry key="M2" value="70.39081401610616" />
+      <entry key="M5" value="111.76259976612373" />
+      <entry key="M10" value="185.36315768149137" />
+      <entry key="M15" value="256.2358348146301" />
+      <entry key="M30" value="432.145070138195" />
+      <entry key="H1" value="696.3316810869536" />
+      <entry key="H2" value="1052.0320261375464" />
+      <entry key="H4" value="1404.1227511177701" />
+      <entry key="D1" value="1886.2419758449737" />
+      <entry key="W1" value="1994.9600181308606" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="2.110608516302541E-116" />
+      <entry key="S2" value="1.2063756788942529E-29" />
+      <entry key="S5" value="2.935359181346389E-12" />
+      <entry key="S10" value="2.312304474315004E-6" />
+      <entry key="S30" value="0.025632414240633755" />
+      <entry key="S60" value="0.27488384211918493" />
+      <entry key="M2" value="0.9077667207792159" />
+      <entry key="M5" value="2.0268429267687753" />
+      <entry key="M10" value="3.293424864666845" />
+      <entry key="M15" value="4.3573234695524174" />
+      <entry key="M30" value="6.7225758704045635" />
+      <entry key="H1" value="9.683819408640394" />
+      <entry key="H2" value="12.946837640498083" />
+      <entry key="H4" value="15.736728151622799" />
+      <entry key="D1" value="19.150994850958778" />
+      <entry key="W1" value="19.874711078515375" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.3884244279254796" />
+      <entry key="MS500" value="2.3496977278103155" />
+      <entry key="S2" value="6.626419896199107" />
+      <entry key="S5" value="13.33704721994009" />
+      <entry key="S10" value="21.912564430469928" />
+      <entry key="S30" value="37.877822281761" />
+      <entry key="S60" value="52.36624224094966" />
+      <entry key="M2" value="71.27043190641979" />
+      <entry key="M5" value="113.74737113454596" />
+      <entry key="M10" value="188.59626526299388" />
+      <entry key="M15" value="260.52732222923817" />
+      <entry key="M30" value="438.80444913581374" />
+      <entry key="H1" value="705.9606430266829" />
+      <entry key="H2" value="1064.9344124254833" />
+      <entry key="H4" value="1419.8284047255493" />
+      <entry key="D1" value="1905.3857176087852" />
+      <entry key="W1" value="2014.8336254783708" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MDToIea4bL3TjOsUMBIRB0UBkA" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.client.executor": "Run",
+    "Python.main.executor": "Run",
+    "Python.server.executor": "Run",
+    "Python.test_client.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "dart.analysis.tool.window.visible": "false",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Projects/PythonFileSystemOS",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Projects\PythonFileSystemOS" />
+      <recent name="C:\Projects\PythonFileSystemOS\Server" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-34611be1ca5a-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.206" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="31be3b62-8c6d-4717-9d1a-49874d63bcfc" name="Changes" comment="" />
+      <created>1794884311730</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794884311730</updated>
+    </task>
+    <task id="LOCAL-00001" summary="Added all the code for the commands.">
+      <option name="closed" value="true" />
+      <created>1794891705112</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1794891705112</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Added all the code for the commands.">
+      <option name="closed" value="true" />
+      <created>1794957751382</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1794957751383</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Added user decision on what root directory they want to use.">
+      <option name="closed" value="true" />
+      <created>1794958671831</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1794958671831</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Added all the code for the commands." />
+    <MESSAGE value="Added user decision on what root directory they want to use." />
+    <option name="LAST_COMMIT_MESSAGE" value="Added user decision on what root directory they want to use." />
+  </component>
+</project>
