@@ -1,5 +1,7 @@
 import socket
 import shutil
+from functools import total_ordering
+
 from protocol import send_message, receive_message
 from pathlib import Path
 
@@ -20,6 +22,14 @@ class FileSystem:
             raise PermissionError("Access denied: path is outside the export root")
 
         return target
+
+    # method to get the size of the directory
+    def get_directory_size(self, directory):
+        total_size = 0
+
+        for item in directory.rglob("*"):
+            total_size += item.stat().st_size
+        return total_size
 
     # create a directory
     def mkdir(self, name):
@@ -51,15 +61,38 @@ class FileSystem:
         return file_path.read_text(encoding="utf-8")
 
     # list the directory context
-    def ls(self):
-        directory = self.get_safe_path("")
+    def ls(self, path="."):
+        directory = self.get_safe_path(path)
+
+        if not directory.exists():
+            raise FileNotFoundError("Directory does not exist")
 
         if not directory.is_dir():
             raise NotADirectoryError("Current location is not a directory")
 
-        # iterating through the current directory and
-        # getting the file names or each
-        return "\n".join(item.name for item in directory.iterdir())
+        entries = []
+
+        for item in sorted(directory.iterdir()):
+            if item.is_symlink():
+                item_type = "Link"
+            elif item.is_dir():
+                item_type = "Directory"
+            else:
+                item_type = "File"
+
+            if item.is_dir() and not item.is_symlink():
+                item_size = self.get_directory_size(item)
+            else:
+                item_size = item.lstat().st_size
+
+            entries.append(
+                f"{item_type}: {item.name} | Size: {item_size} bytes"
+            )
+
+        if not entries:
+            return "Directory is empty."
+
+        return "\n".join(entries)
 
     # change directory
     def cd(self, path):
@@ -89,19 +122,29 @@ class FileSystem:
         source_path = self.get_safe_path(source)
         destination_path = self.get_safe_path(destination)
 
+        # Check if the source exists
         if not source_path.exists():
             raise FileNotFoundError("Source does not exist")
 
+        # Prevent moving the export root
         if source_path == self.root_dir:
             raise PermissionError("Cannot move the export root")
 
+        # If destination is a directory, move source inside it
+        if destination_path.is_dir():
+            destination_path = destination_path / source_path.name
+
+        # prevent moving a directory into itself
         if source_path.is_dir() and destination_path.is_relative_to(source_path):
             raise ValueError("Cannot move a directory into itself")
 
+        # Check if destination already exists
         if destination_path.exists():
             raise FileExistsError("Destination already exists")
 
+        # Perform the move
         source_path.rename(destination_path)
+
         return f"Moved {source} to {destination}"
 
     # Copy files and directories

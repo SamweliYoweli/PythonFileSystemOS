@@ -94,10 +94,10 @@ class Client:
                                 self.send_command(command[0], command[1:])
 
                          case "ls":
-                             if len(command) != 1:
-                                 print("Use: ls")
+                             if len(command) > 2:
+                                 print("Use: ls [dir]")
                              else:
-                                self.send_command(command[0], [])
+                                self.send_command(command[0], command[1:])
 
                          case "cd":
                              if len(command) != 2:
