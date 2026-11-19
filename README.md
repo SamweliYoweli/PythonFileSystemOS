@@ -97,6 +97,15 @@ From the repository directory, start the server:
 python server_main.py --port 5000 --root storage --delay 2000
 ```
 
+The `--root` option lets you choose the directory used as the server's
+shared virtual filesystem root. For example:
+
+```powershell
+python server_main.py --port 5000 --root .\my_test_storage --delay 2000
+```
+
+If the selected directory does not exist, the server creates it.
+
 Options:
 
 - `--host`: interface to bind; defaults to `127.0.0.1`

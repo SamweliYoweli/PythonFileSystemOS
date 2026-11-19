@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31be3b62-8c6d-4717-9d1a-49874d63bcfc" name="Changes" comment="">
+    <list default="true" id="31be3b62-8c6d-4717-9d1a-49874d63bcfc" name="Changes" comment="Updated README.md file">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
@@ -42,61 +42,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000153252349" />
-      <entry key="MS500" value="1.0334003143620063" />
-      <entry key="S2" value="1.9473863270492076" />
-      <entry key="S5" value="4.402189347675195" />
-      <entry key="S10" value="9.37678281210628" />
-      <entry key="S30" value="26.54617874163151" />
-      <entry key="S60" value="39.23923664244137" />
-      <entry key="M2" value="50.924996996382916" />
-      <entry key="M5" value="76.78083922289916" />
-      <entry key="M10" value="120.65302494873329" />
-      <entry key="M15" value="167.9059677184466" />
-      <entry key="M30" value="330.319749333783" />
-      <entry key="H1" value="677.5658100163706" />
-      <entry key="H2" value="1296.7795860704732" />
-      <entry key="H4" value="2113.8176644070213" />
-      <entry key="D1" value="3623.7232655848097" />
-      <entry key="W1" value="4031.8644717685743" />
+      <entry key="MS100" value="1.0184537806393381" />
+      <entry key="MS500" value="1.5674305579932906" />
+      <entry key="S2" value="3.934858675836221" />
+      <entry key="S5" value="6.682809600544277" />
+      <entry key="S10" value="8.431531112802876" />
+      <entry key="S30" value="10.11892022765529" />
+      <entry key="S60" value="12.482978445824056" />
+      <entry key="M2" value="22.662568522922207" />
+      <entry key="M5" value="59.70853030829328" />
+      <entry key="M10" value="114.15427830056898" />
+      <entry key="M15" value="165.06111298120132" />
+      <entry key="M30" value="325.4615098776938" />
+      <entry key="H1" value="667.3055095886567" />
+      <entry key="H2" value="1290.1979464414444" />
+      <entry key="H4" value="2128.7318925656077" />
+      <entry key="D1" value="3709.8156029347924" />
+      <entry key="W1" value="4142.259844454901" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="3.2755778665074853E-226" />
-      <entry key="S10" value="1.809855758592723E-113" />
-      <entry key="S30" value="2.626552985566294E-38" />
-      <entry key="S60" value="1.6525480113196646E-19" />
-      <entry key="M2" value="4.5929771403881E-10" />
-      <entry key="M5" value="2.616084280203511E-4" />
-      <entry key="M10" value="0.028458063776515958" />
-      <entry key="M15" value="0.16278891496667441" />
-      <entry key="M30" value="1.1939134693767384" />
-      <entry key="H1" value="4.384870729552859" />
-      <entry key="H2" value="11.01391885070721" />
-      <entry key="H4" value="19.85205168179889" />
-      <entry key="D1" value="35.29619583264325" />
-      <entry key="W1" value="39.28323623049129" />
+      <entry key="S5" value="1.3842524189026443E-285" />
+      <entry key="S10" value="3.7205542854167196E-143" />
+      <entry key="S30" value="3.339699514757103E-48" />
+      <entry key="S60" value="1.863436935482484E-24" />
+      <entry key="M2" value="1.542320356477893E-12" />
+      <entry key="M5" value="2.6796856705699202E-5" />
+      <entry key="M10" value="0.00910796618779387" />
+      <entry key="M15" value="0.07616735410862795" />
+      <entry key="M30" value="0.8166667468023397" />
+      <entry key="H1" value="3.626542777938095" />
+      <entry key="H2" value="10.016358898177442" />
+      <entry key="H4" value="18.931690665808464" />
+      <entry key="D1" value="35.018045346548504" />
+      <entry key="W1" value="39.23886181932224" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9460576610245789" />
-      <entry key="MS500" value="1.021919610876572" />
-      <entry key="S2" value="1.940830630072075" />
-      <entry key="S5" value="4.394314703880748" />
-      <entry key="S10" value="9.368259782952714" />
-      <entry key="S30" value="26.53886865915966" />
-      <entry key="S60" value="39.23404187081442" />
-      <entry key="M2" value="50.92171348642044" />
-      <entry key="M5" value="76.77915689433948" />
-      <entry key="M10" value="120.67928481204393" />
-      <entry key="M15" value="168.06481864713064" />
-      <entry key="M30" value="331.50243150674083" />
-      <entry key="H1" value="681.9291720912481" />
-      <entry key="H2" value="1307.7634172655385" />
-      <entry key="H4" value="2133.6393881835625" />
-      <entry key="D1" value="3659.009138604733" />
-      <entry key="W1" value="4071.1460198625514" />
+      <entry key="MS100" value="0.9435690024591463" />
+      <entry key="MS500" value="1.54287406102001" />
+      <entry key="S2" value="3.9186518564337525" />
+      <entry key="S5" value="6.671832055099123" />
+      <entry key="S10" value="8.424654498149055" />
+      <entry key="S30" value="10.116190312471405" />
+      <entry key="S60" value="12.481300043971231" />
+      <entry key="M2" value="22.66084185007422" />
+      <entry key="M5" value="59.706284762175336" />
+      <entry key="M10" value="114.16099758178001" />
+      <entry key="M15" value="165.13410371680484" />
+      <entry key="M30" value="326.2696986624272" />
+      <entry key="H1" value="670.9138284768356" />
+      <entry key="H2" value="1300.1867152769744" />
+      <entry key="H4" value="2147.634544990623" />
+      <entry key="D1" value="3744.823387052433" />
+      <entry key="W1" value="4181.49701721192" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -111,31 +111,31 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python.client.executor": "Run",
-    "Python.main.executor": "Run",
-    "Python.server.executor": "Run",
-    "Python.test_client.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "C:/Projects/PythonFileSystemOS",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "air.chat.gui.settings"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.client.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.server.executor&quot;: &quot;Run&quot;,
+    &quot;Python.test_client.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Projects/PythonFileSystemOS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;air.chat.gui.settings&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Projects\PythonFileSystemOS" />
@@ -253,7 +253,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795058790642</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="Updated README.md file">
+      <option name="closed" value="true" />
+      <created>1795059608063</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1795059608063</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -281,6 +289,7 @@
     <MESSAGE value="Harden filesystem access and support quit command&#10;&#10;Added safe path and file validation, protected the current directory from move and delete operations, and added graceful client disconnection. Updated client and server argument handling to accept positional options, rejected empty protocol messages, and added a fragmented message protocol check." />
     <MESSAGE value="Document client, server, and protocol code&#10;&#10;Added explanatory comments and docstrings throughout the client, command-line entry points, and message protocol. Improved client command parsing and script handling, clarified server argument and startup behavior, and documented the fragmented message protocol check." />
     <MESSAGE value="Add concurrent file access and document synchronization&#10;&#10;Added per-file readers-writers locks, threaded client handling, lock event logging, and configurable read/write delays. Expanded the README with architecture, locking policy, run instructions, and concurrency experiments. Updated server startup options and IDE workspace metadata." />
-    <option name="LAST_COMMIT_MESSAGE" value="Add concurrent file access and document synchronization&#10;&#10;Added per-file readers-writers locks, threaded client handling, lock event logging, and configurable read/write delays. Expanded the README with architecture, locking policy, run instructions, and concurrency experiments. Updated server startup options and IDE workspace metadata." />
+    <MESSAGE value="Updated README.md file" />
+    <option name="LAST_COMMIT_MESSAGE" value="Updated README.md file" />
   </component>
 </project>
