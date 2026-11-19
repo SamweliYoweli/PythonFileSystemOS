@@ -1,11 +1,52 @@
 import socket  # Provides the TCP listening and client sockets.
 import shutil  # Copies and removes files and directory trees.
 import stat  # Identifies regular files when calculating sizes.
+import threading  # Supplies client threads and semaphore primitives.
+import time  # Provides timestamps and the optional operation delay.
+import os  # Normalizes path case for the lock-table key on Windows.
 
 from protocol import send_message, receive_message  # Uses framed messages.
 from pathlib import Path  # Provides safe, portable path operations.
 
+# region Readers-writers synchronization
+class ReadersWritersLock:
+    """A first-readers-preference lock built only from semaphores."""
 
+    def __init__(self):
+        # The resource semaphore excludes writers and the first reader.
+        self.resource = threading.Semaphore(1)
+        # This semaphore protects the shared reader count.
+        self.reader_count_lock = threading.Semaphore(1)
+        self.reader_count = 0
+
+    def acquire_read(self):
+        # The first reader takes the resource for the whole reader group.
+        self.reader_count_lock.acquire()
+        self.reader_count += 1
+        if self.reader_count == 1:
+            self.resource.acquire()
+        self.reader_count_lock.release()
+
+    def release_read(self):
+        # The last reader releases the resource for a waiting writer.
+        self.reader_count_lock.acquire()
+        self.reader_count -= 1
+        if self.reader_count == 0:
+            self.resource.release()
+        self.reader_count_lock.release()
+
+    def acquire_write(self):
+        # Writers take the resource exclusively.
+        self.resource.acquire()
+
+    def release_write(self):
+        # Make the resource available to the next reader or writer.
+        self.resource.release()
+
+
+# endregion
+
+# region Filesystem operations
 class FileSystem:
     """Implements filesystem commands within one client's virtual root."""
 
@@ -298,20 +339,66 @@ class FileSystem:
         # Return a success message to the client.
         return f"Deleted: {name}"
 
+# endregion
+
+# region Threaded server and lock coordination
 class FileSystemServer:
     """Accept TCP clients and route requests to FileSystem."""
 
-    def __init__(self, host, port, root_dir):
+    def __init__(self, host, port, root_dir, delay_ms=0):
         # Save the network settings.
         self.host = host
         self.port = port
+        self.delay_seconds = delay_ms / 1000
+        # The table semaphore protects creation and lookup of file locks.
+        self.file_locks_table_lock = threading.Semaphore(1)
+        self.file_locks = {}
+        self.next_client_id = 1
+        self.client_id_lock = threading.Semaphore(1)
         # Resolve the shared export root once.
         self.root_dir = Path(root_dir).resolve()
 
         # Ensure the export directory exists before listening.
         self.root_dir.mkdir(parents=True, exist_ok=True)
 
-    def handle_command(self, filesystem, request):
+    def get_client_id(self):
+        """Allocate a readable, unique ID for each connected client."""
+        self.client_id_lock.acquire()
+        client_id = self.next_client_id
+        self.next_client_id += 1
+        self.client_id_lock.release()
+        return client_id
+
+    def get_file_lock(self, path):
+        """Return the lock for one canonical path, creating it if needed."""
+        normalized_path = os.path.normcase(str(path.resolve()))
+        self.file_locks_table_lock.acquire()
+        try:
+            if normalized_path not in self.file_locks:
+                self.file_locks[normalized_path] = ReadersWritersLock()
+            return self.file_locks[normalized_path], normalized_path
+        finally:
+            self.file_locks_table_lock.release()
+
+    def log_lock_event(self, event, client_id, command, path):
+        """Log lock activity in a format useful for timing experiments."""
+        timestamp = time.time()
+        print(
+            f"{timestamp:.6f} client={client_id} "
+            f"command={command} path={path} {event}",
+            flush=True
+        )
+
+    def get_locked_path(self, filesystem, command, arguments):
+        """Return the file path that a file-locking command operates on."""
+        if command in ("read", "write", "cp", "mv", "rm"):
+            # Only regular files receive locks; directory commands stay unlocked.
+            path = filesystem.get_safe_path(arguments[0])
+            if path.is_file():
+                return path
+        return None
+
+    def handle_command(self, filesystem, request, client_id=0):
         """Validate, execute, and format one client request."""
 
         # Every request must be a JSON object/dictionary.
@@ -370,7 +457,27 @@ class FileSystemServer:
         if command not in commands:
             return {"success": False, "error": f"Unknown command: {command}"}
 
+        lock = None
+        lock_mode = None
         try:
+            locked_path = self.get_locked_path(filesystem, command, arguments)
+        except (OSError, ValueError, TypeError, IndexError) as error:
+            # Validate lock paths using the same client-visible error format.
+            return {"success": False, "error": str(error)}
+        if locked_path is not None:
+            lock, normalized_path = self.get_file_lock(locked_path)
+            lock_mode = "read" if command in ("read", "cp") else "write"
+            self.log_lock_event("WAIT", client_id, command, normalized_path)
+            if lock_mode == "read":
+                lock.acquire_read()
+            else:
+                lock.acquire_write()
+            self.log_lock_event("GET", client_id, command, normalized_path)
+
+        try:
+            # Delay while holding the lock so concurrent behavior is observable.
+            if lock is not None and command in ("read", "write"):
+                time.sleep(self.delay_seconds)
             # Call the selected method with the supplied positional arguments.
             result = commands[command](*arguments)
 
@@ -379,18 +486,28 @@ class FileSystemServer:
                 "success": True,
                 "message": result
             }
-        except (OSError, ValueError, TypeError) as error:
+        except (OSError, ValueError, TypeError, IndexError) as error:
             # Convert expected operation errors into a client-visible response.
             return {
                 "success": False,
                 "error": str(error)
             }
+        finally:
+            if lock is not None:
+                if lock_mode == "read":
+                    lock.release_read()
+                else:
+                    lock.release_write()
+                self.log_lock_event(
+                    "RELEASE", client_id, command, normalized_path
+                )
 
     def handle_client(self, client_socket, client_address):
         """Serve one client until it disconnects or sends quit."""
 
         # Log the connection for the server operator.
-        print(f"Client connected: {client_address}")
+        client_id = self.get_client_id()
+        print(f"Client {client_id} connected: {client_address}", flush=True)
 
         # Give this client its own current working directory.
         filesystem = FileSystem(self.root_dir)
@@ -404,7 +521,7 @@ class FileSystemServer:
                 if request is None:
                     break
                 # Execute the request and send one response.
-                response = self.handle_command(filesystem, request)
+                response = self.handle_command(filesystem, request, client_id)
 
                 send_message(client_socket, response)
                 # Stop after acknowledging a valid quit command.
@@ -415,16 +532,16 @@ class FileSystemServer:
 
         except (ConnectionError, OSError, ValueError, UnicodeError) as error:
             # Keep the server alive after malformed input or disconnects.
-            print(f"Client connect ended: {error}")
+            print(f"Client {client_id} connect ended: {error}")
 
         finally:
             # Always release the client socket.
             client_socket.close()
             # Log the disconnection.
-            print(f"Client disconnected: {client_address}")
+            print(f"Client {client_id} disconnected: {client_address}")
 
     def start(self):
-        """Bind the listening socket and serve clients sequentially."""
+        """Bind the listening socket and serve each client in its own thread."""
 
         # Close the listening socket automatically when this method exits.
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_socket:
@@ -451,5 +568,13 @@ class FileSystemServer:
                 # Wait for the next client connection.
                 client_socket, client_address = server_socket.accept()
 
-                # Part 1 intentionally serves one client at a time.
-                self.handle_client(client_socket, client_address)
+                # Each client gets its own thread so requests can overlap.
+                client_thread = threading.Thread(
+                    target=self.handle_client,
+                    args=(client_socket, client_address),
+                    daemon=True
+                )
+                client_thread.start()
+
+
+# endregion

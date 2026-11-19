@@ -2,6 +2,7 @@ import argparse  # Provides command-line argument parsing.
 from pathlib import Path  # Provides platform-independent filesystem paths.
 from server import FileSystemServer  # Imports the server implementation.
 
+# region Command-line configuration
 # Create the command-line parser for the server program.
 parser = argparse.ArgumentParser(
     description="Python File System Server"
@@ -31,6 +32,14 @@ parser.add_argument(
     help="Port to bind the server to"
 )
 
+# Hold read and write locks for this many milliseconds during experiments.
+parser.add_argument(
+    "--delay",
+    type=int,
+    default=0,
+    help="Milliseconds to sleep while read/write holds its file lock"
+)
+
 # Also support the assignment's positional form: port, then export root.
 parser.add_argument("port_arg", nargs="?", type=int, help="Port to bind the server to")
 parser.add_argument("root_arg", nargs="?", type=Path, help="Export root directory")
@@ -51,7 +60,11 @@ root = args.root if args.root is not None else (
 # Reject ports outside the valid TCP port range.
 if not 1 <= port <= 65535:
     parser.error(f"Port must be between 1 and 65535")
+if args.delay < 0:
+    parser.error("Delay must be zero or greater")
 
+# endregion
+# region Server startup
 # Convert the export root into an absolute path.
 root_dir = root.expanduser().resolve()
 
@@ -68,7 +81,8 @@ except OSError as error:
 server = FileSystemServer(
     host= args.host,
     port = port,
-    root_dir= root_dir
+    root_dir= root_dir,
+    delay_ms=args.delay
 )
 
 try:
@@ -77,3 +91,5 @@ try:
 except OSError as error:
     # Report binding and other startup errors through argparse.
     parser.error(f"Unable to start server: {error}")
+
+# endregion
