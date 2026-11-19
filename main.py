@@ -1,24 +1,36 @@
 import argparse
 from pathlib import Path
-from server import FileSystem
 from client import Client
 
-DEFAULT_ROOT = Path(__file__).parent / "storage"
 
-parser = argparse.ArgumentParser(description="Python FIle System")
+parser = argparse.ArgumentParser(description="Python File System Client")
 
-parser.add_argument( "--root", type=Path, default=DEFAULT_ROOT, help="Set the root directory for the filesystem")
+# Server connection arguments
+parser.add_argument(
+    "--host",
+    type=str,
+    default="127.0.0.1",
+    help="Server hostname or IP address"
+)
+
+parser.add_argument(
+    "--port",
+    type=int,
+    default=5000,
+    help="Server port number"
+)
+
+# Optional script file
+parser.add_argument(
+    "--script",
+    type=Path,
+    help="Path to a file containing commands to execute"
+)
 
 args = parser.parse_args()
 
-# Getting the absolute path of the root directory
-root_dir = args.root.expanduser().resolve()
+# Intialzie the client
+client = Client(args.host, args.port)
 
-# Making sure the root directory exists
-root_dir.mkdir(parents=True, exist_ok=True)
-
-# Intializing the filesystem and client
-filesystem = FileSystem(root_dir)
-client = Client("127.0.0.1",5000)
-
-client.run()
+# Run the client, Optionally passing a script
+client.run(args.script)

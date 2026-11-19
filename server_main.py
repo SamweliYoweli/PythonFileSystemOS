@@ -1,27 +1,56 @@
 import argparse
+from pathlib import Path
 from server import FileSystemServer
 
-parser = argparse.ArgumentParser()
+parser = argparse.ArgumentParser(
+    description="Python File System Server"
+)
 
 parser.add_argument(
     "--root",
-    default="storage",
+    type = Path,
+    default= Path(__file__).parent / "storage",
     help="Directory to use as the filesystem root"
+)
+
+parser.add_argument(
+    "--host",
+    type = str,
+    default="127.0.0.1",
+    help="IP address to bind the server to"
 )
 
 parser.add_argument(
     "--port",
     type=int,
-    default=5000
+    default=5000,
+    help="Port to bind the server to"
 )
 
 args = parser.parse_args()
 
-# This is the file that start the server
+if not 1 <= args.port <= 65535:
+    parser.error(f"Port must be between 1 and 65535")
+
+# Resolve the filesystem root to an absolute path
+root_dir = args.root.expanduser().resolve()
+
+try:
+    # Make sure the root directory exists
+    root_dir.mkdir(parents=True, exist_ok=True)
+
+except OSError as error:
+    parser.error(f"Unable to create filesystem root: {error}")
+
+
+# Initialize and start the server
 server = FileSystemServer(
-    host="127.0.0.1",
+    host= args.host,
     port = args.port,
-    root_dir= args.root
+    root_dir= root_dir
 )
 
-server.start()
+try:
+    server.start()
+except OSError as error:
+    parser.error(f"Unable to start server: {error}")

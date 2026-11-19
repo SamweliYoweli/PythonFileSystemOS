@@ -1,5 +1,6 @@
 import socket
 import shutil
+import stat
 from functools import total_ordering
 
 from protocol import send_message, receive_message
@@ -16,10 +17,26 @@ class FileSystem:
     # Ensuring that the user can't get out of the defined
     # root path
     def get_safe_path(self, user_path):
-        target = (self.current_dir / Path(user_path)).resolve()
 
+        user_path = str(user_path)
+
+        # Absolute virtual paths will start froom the export root
+        if user_path.startswith("/"):
+            target = self.root_dir / user_path.lstrip("/")
+
+        # Relative paths will start from the current working directory
+        else:
+            target = self.current_dir / user_path
+
+
+        # Resolve . and .. and follow symbolic links
+        target = target.resolve()
+
+        # Ensure the resolved path stays inside the export root
         if not target.is_relative_to(self.root_dir):
-            raise PermissionError("Access denied: path is outside the export root")
+            raise PermissionError("Access denied: "
+                                  "path is outside the export root"
+            )
 
         return target
 
@@ -28,7 +45,13 @@ class FileSystem:
         total_size = 0
 
         for item in directory.rglob("*"):
-            total_size += item.stat().st_size
+
+            # Get information without following symbolic links
+            item_info = item.lstat()
+
+            # Only count regular files
+            if stat.S_ISREG(item_info.st_mode):
+                total_size += item_info.st_size
         return total_size
 
     # create a directory
@@ -155,18 +178,32 @@ class FileSystem:
         source_path = self.get_safe_path(source)
         destination_path = self.get_safe_path(destination)
 
+        # Check in the source path exists
         if not source_path.exists():
             raise FileNotFoundError("Source does not exist")
 
+        # Prevent the copying of the export root
         if source_path == self.root_dir:
             raise PermissionError("Cannot copy the export root")
 
+        # If the destination is a directory, copy source inside it
+        if destination_path.is_dir():
+            destination_path = destination_path / source_path.name
+
+        # Check if the destination's parent directory exists
+        if not destination_path.parent.is_dir():
+            raise FileNotFoundError("Destination directory does not exist")
+
+
+        # Prevent copying a directory into itself
         if source_path.is_dir() and destination_path.is_relative_to(source_path):
             raise ValueError("Cannot copy a directory into itself")
 
+        # Check if destination already exists
         if destination_path.exists():
             raise FileExistsError("Destination already exists")
 
+        # Copy the file or directory
         if source_path.is_file():
             shutil.copy2(source_path, destination_path)
 
@@ -176,20 +213,29 @@ class FileSystem:
         return f"Copied {source} to {destination}"
 
     # Delete files and directories
-    def rm(self, name):
+    def rm(self, name, recursive=False):
         target = self.get_safe_path(name)
 
+        # Check if the target exists
         if not target.exists():
             raise FileNotFoundError("Target does not exist")
 
+        # Prevent deleting the export root
         if target == self.root_dir:
             raise PermissionError("Cannot delete the export root")
 
+        # If the target is a file, delete it
         if target.is_file():
             target.unlink()
 
+        # If target is a directory
         elif target.is_dir():
-            shutil.rmtree(target)
+
+            if recursive:
+                shutil.rmtree(target)
+            else:
+                # only remove the directory if it is empty
+                target.rmdir()
 
         return f"Deleted: {name}"
 
@@ -277,7 +323,7 @@ class FileSystemServer:
 
             server_socket.setsockopt(
                 socket.SOL_SOCKET,
-                socket.SO_REUSEADDR,
+                socket.SO_EXCLUSIVEADDRUSE,
                 1
             )
 

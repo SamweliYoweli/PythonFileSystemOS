@@ -4,10 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31be3b62-8c6d-4717-9d1a-49874d63bcfc" name="Changes" comment="Create the client side of the TCP connection to be able to run the commands">
+    <list default="true" id="31be3b62-8c6d-4717-9d1a-49874d63bcfc" name="Changes" comment="Updated Client.py and server.py to allow for seeing the file sizes and updated the way the mv method works as well as the ls method to see the fiel sizes.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client.py" beforeDir="false" afterPath="$PROJECT_DIR$/client.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/server.py" beforeDir="false" afterPath="$PROJECT_DIR$/server.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server_main.py" beforeDir="false" afterPath="$PROJECT_DIR$/server_main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -43,61 +45,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.3377301849209924" />
-      <entry key="MS500" value="3.1170013674708756" />
-      <entry key="S2" value="7.72622705910055" />
-      <entry key="S5" value="10.192995467540456" />
-      <entry key="S10" value="12.006421381563793" />
-      <entry key="S30" value="14.951962332080765" />
-      <entry key="S60" value="16.268066686282303" />
-      <entry key="M2" value="17.58810203515254" />
-      <entry key="M5" value="31.85464594373421" />
-      <entry key="M10" value="75.75774207709503" />
-      <entry key="M15" value="126.43002568141323" />
-      <entry key="M30" value="293.454956815838" />
-      <entry key="H1" value="617.1399947781633" />
-      <entry key="H2" value="1103.3757563256488" />
-      <entry key="H4" value="1631.7820119976882" />
-      <entry key="D1" value="2429.243481172568" />
-      <entry key="W1" value="2620.1632759046615" />
+      <entry key="MS100" value="1.0001345099333216" />
+      <entry key="MS500" value="1.18084876451269" />
+      <entry key="S2" value="2.746330175874132" />
+      <entry key="S5" value="5.197359837570825" />
+      <entry key="S10" value="7.658234552396935" />
+      <entry key="S30" value="14.638661335313666" />
+      <entry key="S60" value="23.74204196147276" />
+      <entry key="M2" value="41.2462442687008" />
+      <entry key="M5" value="89.43374582944477" />
+      <entry key="M10" value="170.83839984435016" />
+      <entry key="M15" value="248.59093443533513" />
+      <entry key="M30" value="453.3430120169873" />
+      <entry key="H1" value="809.3122072278243" />
+      <entry key="H2" value="1389.4485450346078" />
+      <entry key="H4" value="2101.974544892636" />
+      <entry key="D1" value="3322.917174206793" />
+      <entry key="W1" value="3638.255311763627" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="2.2160316753704005E-195" />
-      <entry key="S5" value="1.3747710732688325E-78" />
-      <entry key="S10" value="1.1725063212063422E-39" />
-      <entry key="S30" value="1.054480122769024E-13" />
-      <entry key="S60" value="3.24727644028025E-7" />
-      <entry key="M2" value="5.700655735517278E-4" />
-      <entry key="M5" value="0.05271796222875737" />
-      <entry key="M10" value="0.30688518129913317" />
-      <entry key="M15" value="0.7409003777930011" />
-      <entry key="M30" value="2.872682333309993" />
-      <entry key="H1" value="7.488167046021274" />
-      <entry key="H2" value="13.657209052106738" />
-      <entry key="H4" value="19.42456718057673" />
-      <entry key="D1" value="27.02165641190368" />
-      <entry key="W1" value="28.705851139156792" />
+      <entry key="MS100" value="1.0239978958746127E-303" />
+      <entry key="MS500" value="2.5238283407219865E-61" />
+      <entry key="S2" value="7.087857102628671E-16" />
+      <entry key="S5" value="8.713767767633537E-7" />
+      <entry key="S10" value="9.334756433690995E-4" />
+      <entry key="S30" value="0.09773144728908298" />
+      <entry key="S60" value="0.3126202977710759" />
+      <entry key="M2" value="0.5592670169545804" />
+      <entry key="M5" value="0.8654262325302605" />
+      <entry key="M10" value="1.520112579025747" />
+      <entry key="M15" value="2.298590167853161" />
+      <entry key="M30" value="4.439974362261103" />
+      <entry key="H1" value="8.395249750922344" />
+      <entry key="H2" value="15.138996167894787" />
+      <entry key="H4" value="23.03678841960018" />
+      <entry key="D1" value="35.440557489987576" />
+      <entry key="W1" value="38.4627274654494" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.2550867462606323" />
-      <entry key="MS500" value="3.0893153038962438" />
-      <entry key="S2" value="7.712521547836372" />
-      <entry key="S5" value="10.185274636090528" />
-      <entry key="S10" value="11.994659613446549" />
-      <entry key="S30" value="14.931367352295092" />
-      <entry key="S60" value="16.25155431899041" />
-      <entry key="M2" value="17.577373092193966" />
-      <entry key="M5" value="31.89141534200782" />
-      <entry key="M10" value="76.03815521220643" />
-      <entry key="M15" value="127.13861343953305" />
-      <entry key="M30" value="296.28565290182775" />
-      <entry key="H1" value="624.5805049899334" />
-      <entry key="H2" value="1116.9876555731853" />
-      <entry key="H4" value="1651.1715649983041" />
-      <entry key="D1" value="2456.2560667641674" />
-      <entry key="W1" value="2648.867718481672" />
+      <entry key="MS100" value="1.5968636656226037E-4" />
+      <entry key="MS500" value="0.2729524502797454" />
+      <entry key="S2" value="2.232578287460294" />
+      <entry key="S5" value="4.814946022151941" />
+      <entry key="S10" value="7.365496390799951" />
+      <entry key="S30" value="14.56297070868801" />
+      <entry key="S60" value="23.937228448836414" />
+      <entry key="M2" value="41.73251401678441" />
+      <entry key="M5" value="90.2562174864958" />
+      <entry key="M10" value="172.31686646791292" />
+      <entry key="M15" value="250.84664957479873" />
+      <entry key="M30" value="457.74041444599396" />
+      <entry key="H1" value="817.6646655548318" />
+      <entry key="H2" value="1404.544938559252" />
+      <entry key="H4" value="2124.9753242858565" />
+      <entry key="D1" value="3358.3471895657403" />
+      <entry key="W1" value="3676.7163597964427" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -116,7 +118,7 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.client.executor": "Run",
-    "Python.main.executor": "Debug",
+    "Python.main.executor": "Run",
     "Python.server.executor": "Run",
     "Python.test_client.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -213,7 +215,15 @@
       <option name="project" value="LOCAL" />
       <updated>1794971822061</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Updated Client.py and server.py to allow for seeing the file sizes and updated the way the mv method works as well as the ls method to see the fiel sizes.">
+      <option name="closed" value="true" />
+      <created>1794974465156</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1794974465156</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -225,17 +235,7 @@
     <MESSAGE value="Created the TCP connection for allowing the server to run. Need to complete the Client side" />
     <MESSAGE value="Created the TCP connection for allowing the server to run. Need to complete the Client side&#10;&#10;Signed-off-by: Samweli &lt;samweliyoweli@gmail.com&gt;" />
     <MESSAGE value="Create the client side of the TCP connection to be able to run the commands" />
-    <option name="LAST_COMMIT_MESSAGE" value="Create the client side of the TCP connection to be able to run the commands" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/client.py</url>
-          <line>113</line>
-          <option name="timeStamp" value="6" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
+    <MESSAGE value="Updated Client.py and server.py to allow for seeing the file sizes and updated the way the mv method works as well as the ls method to see the fiel sizes." />
+    <option name="LAST_COMMIT_MESSAGE" value="Updated Client.py and server.py to allow for seeing the file sizes and updated the way the mv method works as well as the ls method to see the fiel sizes." />
   </component>
 </project>
