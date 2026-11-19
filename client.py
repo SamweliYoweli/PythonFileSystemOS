@@ -177,6 +177,7 @@ class Client:
 
                          case "quit":
                              print("Disconnecting from server.")
+                             self.send_command("quit", [])
                              break
                          case _:
                             print(f"Unknown command: {command[0]}\n use the 'help' command to see what "
@@ -198,5 +199,4 @@ class Client:
 
                 if script_file is not None:
                     script_file.close()
-
 

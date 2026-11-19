@@ -1,7 +1,6 @@
 import socket
 import shutil
 import stat
-from functools import total_ordering
 
 from protocol import send_message, receive_message
 from pathlib import Path
@@ -18,7 +17,26 @@ class FileSystem:
     # root path
     def get_safe_path(self, user_path):
 
-        user_path = str(user_path)
+        user_path = str(user_path).replace("\\", "/")
+        if "\x00" in user_path:
+            raise ValueError("Path contains a null character")
+
+        # Reject traversal above the virtual export root before resolving the
+        # host path. This makes /.. invalid instead of silently mapping to /.
+        depth = 0 if user_path.startswith("/") else len(
+            self.current_dir.relative_to(self.root_dir).parts
+        )
+        for component in user_path.split("/"):
+            if component in ("", "."):
+                continue
+            if component == "..":
+                if depth == 0:
+                    raise PermissionError(
+                        "Access denied: path is outside the export root"
+                    )
+                depth -= 1
+            else:
+                depth += 1
 
         # Absolute virtual paths will start froom the export root
         if user_path.startswith("/"):
@@ -74,12 +92,22 @@ class FileSystem:
     def write(self, filename, content):
         file_path = self.get_safe_path(filename)
 
+        if not file_path.exists():
+            raise FileNotFoundError("File does not exist")
+        if not file_path.is_file():
+            raise IsADirectoryError("Path is not a file")
+
         file_path.write_text(content, encoding="utf-8")
         return f"File written: {filename}"
 
     # Read a file
     def read(self, filename):
         file_path = self.get_safe_path(filename)
+
+        if not file_path.exists():
+            raise FileNotFoundError("File does not exist")
+        if not file_path.is_file():
+            raise IsADirectoryError("Path is not a file")
 
         return file_path.read_text(encoding="utf-8")
 
@@ -152,6 +180,8 @@ class FileSystem:
         # Prevent moving the export root
         if source_path == self.root_dir:
             raise PermissionError("Cannot move the export root")
+        if source_path.is_dir() and self.current_dir.is_relative_to(source_path):
+            raise PermissionError("Cannot move the current directory or its parent")
 
         # If destination is a directory, move source inside it
         if destination_path.is_dir():
@@ -223,6 +253,8 @@ class FileSystem:
         # Prevent deleting the export root
         if target == self.root_dir:
             raise PermissionError("Cannot delete the export root")
+        if target.is_dir() and self.current_dir.is_relative_to(target):
+            raise PermissionError("Cannot delete the current directory or its parent")
 
         # If the target is a file, delete it
         if target.is_file():
@@ -253,8 +285,25 @@ class FileSystemServer:
     # Handle the commands that get received form the client
     def handle_command(self, filesystem, request):
 
+        if not isinstance(request, dict):
+            return {
+                "success": False,
+                "error": "Request must be a JSON object"
+            }
+
         command = request.get("command")
         arguments = request.get("arguments",[])
+
+        if not isinstance(command, str) or not command:
+            return {
+                "success": False,
+                "error": "Request command must be a non-empty string"
+            }
+        if not isinstance(arguments, list):
+            return {
+                "success": False,
+                "error": "Request arguments must be a list"
+            }
 
         commands = {
             "mkdir": filesystem.mkdir,
@@ -269,11 +318,19 @@ class FileSystemServer:
             "rm": filesystem.rm
         }
 
-        if command not in commands:
+        if command == "quit":
+            if arguments:
+                return {
+                    "success": False,
+                    "error": "quit does not accept arguments"
+                }
             return {
-                "success": False,
-                "error": f"Unknown comand {command}"
+                "success": True,
+                "message": "Connection closed"
             }
+
+        if command not in commands:
+            return {"success": False, "error": f"Unknown command: {command}"}
 
         try:
             # Dynamically calling the appropriate filesystem method
@@ -308,8 +365,12 @@ class FileSystemServer:
                 response = self.handle_command(filesystem, request)
 
                 send_message(client_socket, response)
+                if isinstance(request, dict) and (
+                    request.get("command") == "quit"
+                ):
+                    break
 
-        except (ConnectionError, OSError) as error:
+        except (ConnectionError, OSError, ValueError, UnicodeError) as error:
             print(f"Client connect ended: {error}")
 
         finally:

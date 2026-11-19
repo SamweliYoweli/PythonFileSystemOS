@@ -41,6 +41,9 @@ def receive_message(sock):
     # unpack the header to get the message length
     message_length = struct.unpack("!I", header)[0]
 
+    if message_length == 0:
+        raise ValueError("Received an empty message")
+
     # receiveing the actual message
     data = receive_exactly(message_length)
 

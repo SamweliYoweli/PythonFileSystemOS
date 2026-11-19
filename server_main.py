@@ -9,7 +9,7 @@ parser = argparse.ArgumentParser(
 parser.add_argument(
     "--root",
     type = Path,
-    default= Path(__file__).parent / "storage",
+    default=None,
     help="Directory to use as the filesystem root"
 )
 
@@ -23,17 +23,28 @@ parser.add_argument(
 parser.add_argument(
     "--port",
     type=int,
-    default=5000,
+    default=None,
     help="Port to bind the server to"
 )
 
+parser.add_argument("port_arg", nargs="?", type=int, help="Port to bind the server to")
+parser.add_argument("root_arg", nargs="?", type=Path, help="Export root directory")
+
 args = parser.parse_args()
 
-if not 1 <= args.port <= 65535:
+port = args.port if args.port is not None else (
+    args.port_arg if args.port_arg is not None else 5000
+)
+root = args.root if args.root is not None else (
+    args.root_arg if args.root_arg is not None
+    else Path(__file__).parent / "storage"
+)
+
+if not 1 <= port <= 65535:
     parser.error(f"Port must be between 1 and 65535")
 
 # Resolve the filesystem root to an absolute path
-root_dir = args.root.expanduser().resolve()
+root_dir = root.expanduser().resolve()
 
 try:
     # Make sure the root directory exists
@@ -46,7 +57,7 @@ except OSError as error:
 # Initialize and start the server
 server = FileSystemServer(
     host= args.host,
-    port = args.port,
+    port = port,
     root_dir= root_dir
 )
 
