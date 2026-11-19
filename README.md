@@ -150,3 +150,30 @@ python main.py --port 5000 --script .\commands.txt
 Lock log entries include a timestamp, client ID, command, normalized path, and
 the event (`WAIT`, `GET`, or `RELEASE`), which makes the experiments
 observable.
+
+## Included test scripts
+
+The repository includes ready-to-run scripts:
+
+- `test_all_commands.txt` exercises normal commands and expected errors.
+- `readers_writers_setup.txt` creates the shared files used by the concurrency
+  tests.
+- `readers_writers_read.txt` is launched in three terminals to test overlapping
+  readers.
+- `readers_writers_writer_a.txt` and `readers_writers_writer_b.txt` are
+  launched together to test exclusive writers.
+
+Run the setup script once:
+
+```powershell
+python main.py --port 5000 --script .\readers_writers_setup.txt
+```
+
+Then launch three copies of the reader script, or launch both writer scripts,
+from separate terminals:
+
+```powershell
+python main.py --port 5000 --script .\readers_writers_read.txt
+python main.py --port 5000 --script .\readers_writers_writer_a.txt
+python main.py --port 5000 --script .\readers_writers_writer_b.txt
+```

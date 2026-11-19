@@ -7,8 +7,6 @@
     <list default="true" id="31be3b62-8c6d-4717-9d1a-49874d63bcfc" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server.py" beforeDir="false" afterPath="$PROJECT_DIR$/server.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server_main.py" beforeDir="false" afterPath="$PROJECT_DIR$/server_main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,61 +42,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0019302535074661" />
-      <entry key="MS500" value="1.5419172096404672" />
-      <entry key="S2" value="3.9922343672379785" />
-      <entry key="S5" value="5.5057660302253835" />
-      <entry key="S10" value="6.192471622265109" />
-      <entry key="S30" value="6.846897542794653" />
-      <entry key="S60" value="8.815965780508598" />
-      <entry key="M2" value="15.086550531984457" />
-      <entry key="M5" value="37.161329456265214" />
-      <entry key="M10" value="80.51019735826108" />
-      <entry key="M15" value="129.395564675625" />
-      <entry key="M30" value="298.48156174317904" />
-      <entry key="H1" value="651.2527490391666" />
-      <entry key="H2" value="1268.2914741739824" />
-      <entry key="H4" value="2071.425722443956" />
-      <entry key="D1" value="3536.6100775502327" />
-      <entry key="W1" value="3929.706424585412" />
+      <entry key="MS100" value="1.0000000153252349" />
+      <entry key="MS500" value="1.0334003143620063" />
+      <entry key="S2" value="1.9473863270492076" />
+      <entry key="S5" value="4.402189347675195" />
+      <entry key="S10" value="9.37678281210628" />
+      <entry key="S30" value="26.54617874163151" />
+      <entry key="S60" value="39.23923664244137" />
+      <entry key="M2" value="50.924996996382916" />
+      <entry key="M5" value="76.78083922289916" />
+      <entry key="M10" value="120.65302494873329" />
+      <entry key="M15" value="167.9059677184466" />
+      <entry key="M30" value="330.319749333783" />
+      <entry key="H1" value="677.5658100163706" />
+      <entry key="H2" value="1296.7795860704732" />
+      <entry key="H4" value="2113.8176644070213" />
+      <entry key="D1" value="3623.7232655848097" />
+      <entry key="W1" value="4031.8644717685743" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="1.2874191544786444E-188" />
-      <entry key="S10" value="1.1346449465085235E-94" />
-      <entry key="S30" value="4.84311564499433E-32" />
-      <entry key="S60" value="2.244002944231295E-16" />
-      <entry key="M2" value="1.69250107100246E-8" />
-      <entry key="M5" value="0.0011071987797858242" />
-      <entry key="M10" value="0.05854533318974465" />
-      <entry key="M15" value="0.26331935599197515" />
-      <entry key="M30" value="1.5184546634080374" />
-      <entry key="H1" value="4.945056788925143" />
-      <entry key="H2" value="11.696316637380496" />
-      <entry key="H4" value="20.457804279475297" />
-      <entry key="D1" value="35.473456195889305" />
-      <entry key="W1" value="39.31135913076174" />
+      <entry key="S5" value="3.2755778665074853E-226" />
+      <entry key="S10" value="1.809855758592723E-113" />
+      <entry key="S30" value="2.626552985566294E-38" />
+      <entry key="S60" value="1.6525480113196646E-19" />
+      <entry key="M2" value="4.5929771403881E-10" />
+      <entry key="M5" value="2.616084280203511E-4" />
+      <entry key="M10" value="0.028458063776515958" />
+      <entry key="M15" value="0.16278891496667441" />
+      <entry key="M30" value="1.1939134693767384" />
+      <entry key="H1" value="4.384870729552859" />
+      <entry key="H2" value="11.01391885070721" />
+      <entry key="H4" value="19.85205168179889" />
+      <entry key="D1" value="35.29619583264325" />
+      <entry key="W1" value="39.28323623049129" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9348465171191803" />
-      <entry key="MS500" value="1.5214096136413733" />
-      <entry key="S2" value="3.9794126991875793" />
-      <entry key="S5" value="5.498749342569079" />
-      <entry key="S10" value="6.18853641718393" />
-      <entry key="S30" value="6.845447046447256" />
-      <entry key="S60" value="8.81501382061805" />
-      <entry key="M2" value="15.085708114487275" />
-      <entry key="M5" value="37.16142619732892" />
-      <entry key="M10" value="80.56629083017368" />
-      <entry key="M15" value="129.65367772369095" />
-      <entry key="M30" value="299.9862267350339" />
-      <entry key="H1" value="656.173778155732" />
-      <entry key="H2" value="1279.955949127062" />
-      <entry key="H4" value="2091.8523274549984" />
-      <entry key="D1" value="3572.073167959642" />
-      <entry key="W1" value="3969.016095634654" />
+      <entry key="MS100" value="0.9460576610245789" />
+      <entry key="MS500" value="1.021919610876572" />
+      <entry key="S2" value="1.940830630072075" />
+      <entry key="S5" value="4.394314703880748" />
+      <entry key="S10" value="9.368259782952714" />
+      <entry key="S30" value="26.53886865915966" />
+      <entry key="S60" value="39.23404187081442" />
+      <entry key="M2" value="50.92171348642044" />
+      <entry key="M5" value="76.77915689433948" />
+      <entry key="M10" value="120.67928481204393" />
+      <entry key="M15" value="168.06481864713064" />
+      <entry key="M30" value="331.50243150674083" />
+      <entry key="H1" value="681.9291720912481" />
+      <entry key="H2" value="1307.7634172655385" />
+      <entry key="H4" value="2133.6393881835625" />
+      <entry key="D1" value="3659.009138604733" />
+      <entry key="W1" value="4071.1460198625514" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -247,7 +245,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795057530057</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="Add concurrent file access and document synchronization&#10;&#10;Added per-file readers-writers locks, threaded client handling, lock event logging, and configurable read/write delays. Expanded the README with architecture, locking policy, run instructions, and concurrency experiments. Updated server startup options and IDE workspace metadata.">
+      <option name="closed" value="true" />
+      <created>1795058790642</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1795058790642</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -274,6 +280,7 @@
     <MESSAGE value="Updated client.py, main.py, server.py, and server_main.py to do security and bug fixes, and also allowing for a script to run commands." />
     <MESSAGE value="Harden filesystem access and support quit command&#10;&#10;Added safe path and file validation, protected the current directory from move and delete operations, and added graceful client disconnection. Updated client and server argument handling to accept positional options, rejected empty protocol messages, and added a fragmented message protocol check." />
     <MESSAGE value="Document client, server, and protocol code&#10;&#10;Added explanatory comments and docstrings throughout the client, command-line entry points, and message protocol. Improved client command parsing and script handling, clarified server argument and startup behavior, and documented the fragmented message protocol check." />
-    <option name="LAST_COMMIT_MESSAGE" value="Document client, server, and protocol code&#10;&#10;Added explanatory comments and docstrings throughout the client, command-line entry points, and message protocol. Improved client command parsing and script handling, clarified server argument and startup behavior, and documented the fragmented message protocol check." />
+    <MESSAGE value="Add concurrent file access and document synchronization&#10;&#10;Added per-file readers-writers locks, threaded client handling, lock event logging, and configurable read/write delays. Expanded the README with architecture, locking policy, run instructions, and concurrency experiments. Updated server startup options and IDE workspace metadata." />
+    <option name="LAST_COMMIT_MESSAGE" value="Add concurrent file access and document synchronization&#10;&#10;Added per-file readers-writers locks, threaded client handling, lock event logging, and configurable read/write delays. Expanded the README with architecture, locking policy, run instructions, and concurrency experiments. Updated server startup options and IDE workspace metadata." />
   </component>
 </project>
