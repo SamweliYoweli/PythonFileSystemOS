@@ -287,6 +287,54 @@ to:
 write rw_other.txt content-written-by-client-b
 ```
 
+## Writer waits for all readers
+
+We're almost finished with the concurrency experiments!
+
+Now we need to demonstrate that a writer cannot acquire its lock until every reader currently holding a lock has released it.
+
+### Step 1
+
+Start your server:
+
+```powershell
+python server_main.py --port 5000 --root storage --delay 10000
+```
+
+### Step 2
+
+Start Reader 1 in PowerShell Tab 2:
+
+```powershell
+python main.py --port 5000 --script .\readers_writers_read.txt
+```
+
+### Step 3
+
+Start Reader 2 in PowerShell Tab 3:
+
+```powershell
+python main.py --port 5000 --script .\readers_writers_read.txt
+```
+
+### Step 4
+
+Start Reader 3 in PowerShell Tab 4:
+
+```powershell
+python main.py --port 5000 --script .\readers_writers_read.txt
+```
+
+Start these three readers approximately 1–2 seconds apart.
+
+### Step 5
+
+Start Writer A while the readers are still holding their locks in another PowerShell tab:
+
+```powershell
+python main.py --port 5000 --script .\readers_writers_writer_a.txt
+```
+
 ### Operations on different files
 
 Create an independent reader script or enter commands interactively while

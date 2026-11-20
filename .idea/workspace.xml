@@ -7,6 +7,7 @@
     <list default="true" id="31be3b62-8c6d-4717-9d1a-49874d63bcfc" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/readers_writers_writer_b.txt" beforeDir="false" afterPath="$PROJECT_DIR$/readers_writers_writer_b.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,23 +43,23 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.5205454757392318" />
-      <entry key="MS500" value="3.5004517816598484" />
-      <entry key="S2" value="5.979198923683511" />
-      <entry key="S5" value="7.849399833679479" />
-      <entry key="S10" value="8.803059507606363" />
-      <entry key="S30" value="9.882787022971685" />
-      <entry key="S60" value="11.516660145000733" />
-      <entry key="M2" value="15.168310531517637" />
-      <entry key="M5" value="26.72558962200195" />
-      <entry key="M10" value="49.98288399882381" />
-      <entry key="M15" value="75.21261996591201" />
-      <entry key="M30" value="144.41106562567364" />
-      <entry key="H1" value="311.900175017996" />
-      <entry key="H2" value="780.0927698246792" />
-      <entry key="H4" value="1646.5948304698547" />
-      <entry key="D1" value="3754.889432877353" />
-      <entry key="W1" value="4412.966166168943" />
+      <entry key="MS100" value="1.0000111309413449" />
+      <entry key="MS500" value="1.1646847635066935" />
+      <entry key="S2" value="3.2250088141077344" />
+      <entry key="S5" value="7.432759786025769" />
+      <entry key="S10" value="12.825662018912356" />
+      <entry key="S30" value="22.903731454266474" />
+      <entry key="S60" value="28.008020532878056" />
+      <entry key="M2" value="33.13091522637853" />
+      <entry key="M5" value="49.01482444046342" />
+      <entry key="M10" value="75.58707719913116" />
+      <entry key="M15" value="101.9467737323233" />
+      <entry key="M30" value="174.0349393866138" />
+      <entry key="H1" value="340.0361616811391" />
+      <entry key="H2" value="799.801058952616" />
+      <entry key="H4" value="1663.9359779475353" />
+      <entry key="D1" value="3802.3457585720075" />
+      <entry key="W1" value="4475.849712241817" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -66,37 +67,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="2.854958352804E-140" />
-      <entry key="S60" value="1.722903254485558E-70" />
-      <entry key="M2" value="1.483022317604818E-35" />
-      <entry key="M5" value="1.664458963483133E-14" />
-      <entry key="M10" value="2.2699486292408653E-7" />
-      <entry key="M15" value="6.49878169981184E-5" />
-      <entry key="M30" value="0.02385483472695587" />
-      <entry key="H1" value="0.619809993838825" />
-      <entry key="H2" value="4.140881118012476" />
-      <entry key="H4" value="12.172529680556897" />
-      <entry key="D1" value="32.53297712741783" />
-      <entry key="W1" value="38.82840323311884" />
+      <entry key="S30" value="2.0401920103238393E-146" />
+      <entry key="S60" value="1.4564531661086355E-73" />
+      <entry key="M2" value="4.311868453834829E-37" />
+      <entry key="M5" value="4.042781026404803E-15" />
+      <entry key="M10" value="1.1187153371549442E-7" />
+      <entry key="M15" value="4.0547833798044406E-5" />
+      <entry key="M30" value="0.01884274914693236" />
+      <entry key="H1" value="0.5508616032297685" />
+      <entry key="H2" value="3.903774527926336" />
+      <entry key="H4" value="11.818893628750413" />
+      <entry key="D1" value="32.37351117749231" />
+      <entry key="W1" value="38.80115679145362" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4554517839185646" />
-      <entry key="MS500" value="3.4735573183173156" />
-      <entry key="S2" value="5.968470868968915" />
-      <entry key="S5" value="7.843942286508882" />
-      <entry key="S10" value="8.800034189368649" />
-      <entry key="S30" value="9.88113256536912" />
-      <entry key="S60" value="11.512686058743588" />
-      <entry key="M2" value="15.161890168382469" />
-      <entry key="M5" value="26.720021007599996" />
-      <entry key="M10" value="49.97899817707857" />
-      <entry key="M15" value="75.2096116895882" />
-      <entry key="M30" value="144.4326927770445" />
-      <entry key="H1" value="312.51568133537853" />
-      <entry key="H2" value="784.2215794714051" />
-      <entry key="H4" value="1658.7483350937473" />
-      <entry key="D1" value="3787.412814500761" />
-      <entry key="W1" value="4451.792888994584" />
+      <entry key="MS100" value="0.9201981795915615" />
+      <entry key="MS500" value="1.145684558280041" />
+      <entry key="S2" value="3.2100780333217216" />
+      <entry key="S5" value="7.419289652841213" />
+      <entry key="S10" value="12.814568369354435" />
+      <entry key="S30" value="22.897659959922013" />
+      <entry key="S60" value="28.004436391989806" />
+      <entry key="M2" value="33.12866459641048" />
+      <entry key="M5" value="49.01235369410646" />
+      <entry key="M10" value="75.58446447384486" />
+      <entry key="M15" value="101.94438579010831" />
+      <entry key="M30" value="174.05173868839472" />
+      <entry key="H1" value="340.58304815442926" />
+      <entry key="H2" value="803.6933758767243" />
+      <entry key="H4" value="1675.736359979014" />
+      <entry key="D1" value="3834.709714653681" />
+      <entry key="W1" value="4514.649188856347" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -301,7 +302,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795146920675</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="Document simultaneous writes to separate files&#10;&#10;Add README instructions for testing concurrent writes to different files. Update IDE workspace metadata.">
+      <option name="closed" value="true" />
+      <created>1795147915159</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1795147915159</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -334,6 +343,7 @@
     <MESSAGE value="Updated README.md file" />
     <MESSAGE value="Update command and concurrency test scripts&#10;&#10;Add scripts for comprehensive command and error handling coverage and readers-writers concurrency scenarios. Remove the standalone fragmented protocol check and update IDE workspace metadata." />
     <MESSAGE value="Document concurrent reader behavior&#10;&#10;Add README instructions for running a reader alongside writers. Update IDE workspace metadata." />
-    <option name="LAST_COMMIT_MESSAGE" value="Document concurrent reader behavior&#10;&#10;Add README instructions for running a reader alongside writers. Update IDE workspace metadata." />
+    <MESSAGE value="Document simultaneous writes to separate files&#10;&#10;Add README instructions for testing concurrent writes to different files. Update IDE workspace metadata." />
+    <option name="LAST_COMMIT_MESSAGE" value="Document simultaneous writes to separate files&#10;&#10;Add README instructions for testing concurrent writes to different files. Update IDE workspace metadata." />
   </component>
 </project>
