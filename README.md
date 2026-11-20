@@ -241,6 +241,52 @@ python main.py --port 5000 --script .\readers_writers_read.txt
 python main.py --port 5000 --script .\readers_writers_writer_b.txt
 ```
 
+## Different files don't block each other
+
+Now we're going to test whether two clients can write to separate files simultaneously.
+
+We'll use:
+- Client 1: `rw_shared.txt`
+- Client 2: `rw_other.txt`
+
+### Step 1
+
+Keep your server running with:
+
+```powershell
+python server_main.py --port 5000 --root storage --delay 10000
+```
+
+### Step 2
+
+Open two separate PowerShell tabs.
+
+Client 1:
+
+```powershell
+python main.py --port 5000 --script .\readers_writers_writer_a.txt
+```
+
+Client 2:
+
+```powershell
+python main.py --port 5000 --script .\readers_writers_writer_b.txt
+```
+
+However, we need one small modification before running Client 2.
+
+Open `readers_writers_writer_b.txt` and change:
+
+```text
+write rw_shared.txt content-written-by-client-b
+```
+
+to:
+
+```text
+write rw_other.txt content-written-by-client-b
+```
+
 ### Operations on different files
 
 Create an independent reader script or enter commands interactively while
