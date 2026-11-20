@@ -94,14 +94,14 @@ readers can theoretically make a waiting writer starve.
 From the repository directory, start the server:
 
 ```powershell
-python server_main.py --port 5000 --root storage --delay 2000
+python server_main.py --port 5000 --root storage --delay 10000
 ```
 
 The `--root` option lets you choose the directory used as the server's
 shared virtual filesystem root. For example:
 
 ```powershell
-python server_main.py --port 5000 --root .\my_test_storage --delay 2000
+python server_main.py --port 5000 --root .\my_test_storage --delay 10000
 ```
 
 If the selected directory does not exist, the server creates it.
@@ -148,8 +148,8 @@ python main.py --port 5000 --script .\commands.txt
    python main.py --port 5000 --script .\read-test.txt
    ```
 
-   With `--delay 2000`, the three reads should finish in about two seconds,
-   not six. The server log should show three `GET` events before the
+   With `--delay 10000`, the three reads should finish in about ten seconds,
+   not thirty. The server log should show three `GET` events before the
    corresponding `RELEASE` events.
 
 4. Run two scripts that write different contents to `shared.txt`
@@ -164,25 +164,73 @@ observable.
 
 The repository includes ready-to-run scripts:
 
-- `test_all_commands.txt` exercises normal commands and expected errors.
-- `readers_writers_setup.txt` creates the shared files used by the concurrency
-  tests.
-- `readers_writers_read.txt` is launched in three terminals to test overlapping
-  readers.
-- `readers_writers_writer_a.txt` and `readers_writers_writer_b.txt` are
-  launched together to test exclusive writers.
+### Comprehensive commands and error handling
 
-Run the setup script once:
+Use `test_all_commands.txt` to test normal commands and expected errors:
+
+```powershell
+python main.py --port 5000 --script .\test_all_commands.txt
+```
+
+### Readers-writers setup
+
+Use `readers_writers_setup.txt` once to create the shared and independent files
+used by the readers-writers tests:
 
 ```powershell
 python main.py --port 5000 --script .\readers_writers_setup.txt
 ```
 
-Then launch three copies of the reader script, or launch both writer scripts,
-from separate terminals:
+### Three concurrent readers
+
+Start the server with a 10-second delay so the lock events and overlap are easy
+to observe:
+
+```powershell
+python server_main.py --port 5000 --root storage --delay 10000
+```
+
+Launch `readers_writers_read.txt` in three separate terminals:
 
 ```powershell
 python main.py --port 5000 --script .\readers_writers_read.txt
+```
+
+All three reads should receive their locks concurrently and finish in roughly
+10 seconds, rather than 30 seconds.
+
+### Two concurrent writers
+
+With the server still running with `--delay 10000`, launch
+`readers_writers_writer_a.txt` and `readers_writers_writer_b.txt` in separate
+terminals:
+
+```powershell
 python main.py --port 5000 --script .\readers_writers_writer_a.txt
+```
+
+```powershell
 python main.py --port 5000 --script .\readers_writers_writer_b.txt
+```
+
+The second writer should remain at `WAIT` until the first writer reaches
+`RELEASE`. The final file should contain the complete text from either writer
+but never a mixture.
+
+### Operations on different files
+
+Create an independent reader script or enter commands interactively while
+`readers_writers_writer_a.txt` holds the shared file lock. Use
+`rw_other.txt`, created by `readers_writers_setup.txt`, to verify that
+operations on different files do not block each other.
+
+```powershell
+python main.py --port 5000
+```
+
+Then enter:
+
+```text
+read rw_other.txt
+quit
 ```

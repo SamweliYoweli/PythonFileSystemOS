@@ -4,10 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31be3b62-8c6d-4717-9d1a-49874d63bcfc" name="Changes" comment="Document configurable server root directory&#10;&#10;Explain the `--root` option and show how to select a shared filesystem directory. Note that the server creates the directory if it does not exist. Update IDE workspace metadata.">
+    <list default="true" id="31be3b62-8c6d-4717-9d1a-49874d63bcfc" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/protocol.py" beforeDir="false" afterPath="$PROJECT_DIR$/protocol.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server.py" beforeDir="false" afterPath="$PROJECT_DIR$/server.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -43,61 +42,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.4718313990523608" />
-      <entry key="MS500" value="3.1858071436434745" />
-      <entry key="S2" value="7.996013577346587" />
-      <entry key="S5" value="12.665634642134613" />
-      <entry key="S10" value="17.80241659989811" />
-      <entry key="S30" value="24.664903311860783" />
-      <entry key="S60" value="27.128029366154053" />
-      <entry key="M2" value="28.508677808036143" />
-      <entry key="M5" value="29.639577313992184" />
-      <entry key="M10" value="37.078872020253314" />
-      <entry key="M15" value="56.39800842090924" />
-      <entry key="M30" value="160.55835099873235" />
-      <entry key="H1" value="452.7616226387551" />
-      <entry key="H2" value="1056.9690413637427" />
-      <entry key="H4" value="1929.2143156028276" />
-      <entry key="D1" value="3669.944206422868" />
-      <entry key="W1" value="4161.023698874174" />
+      <entry key="MS100" value="1.000151331595183" />
+      <entry key="MS500" value="1.1837181980501856" />
+      <entry key="S2" value="2.6363497581743554" />
+      <entry key="S5" value="6.13593094565342" />
+      <entry key="S10" value="11.374293686951672" />
+      <entry key="S30" value="28.861253815254177" />
+      <entry key="S60" value="46.67703377585247" />
+      <entry key="M2" value="65.99834829501292" />
+      <entry key="M5" value="92.54849516781847" />
+      <entry key="M10" value="114.99600210065981" />
+      <entry key="M15" value="129.56812381544734" />
+      <entry key="M30" value="175.9618028303837" />
+      <entry key="H1" value="353.11698933076013" />
+      <entry key="H2" value="858.2528942813989" />
+      <entry key="H4" value="1731.4093236083886" />
+      <entry key="D1" value="3718.137215076346" />
+      <entry key="W1" value="4316.858406945086" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
-      <entry key="S10" value="1.6872950879476661E-214" />
-      <entry key="S30" value="5.528006253798719E-72" />
-      <entry key="S60" value="2.397426301612454E-36" />
-      <entry key="M2" value="1.7494030274291484E-18" />
-      <entry key="M5" value="1.1219408657530748E-7" />
-      <entry key="M10" value="5.893380289914715E-4" />
-      <entry key="M15" value="0.012276208063401624" />
-      <entry key="M30" value="0.3278631127638583" />
-      <entry key="H1" value="2.2978233981931746" />
-      <entry key="H2" value="7.97300063757714" />
-      <entry key="H4" value="16.890611015408677" />
-      <entry key="D1" value="34.35852891189782" />
-      <entry key="W1" value="39.132426802061964" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="2.1743669352484636E-116" />
+      <entry key="S60" value="1.5035830469951682E-58" />
+      <entry key="M2" value="1.3854183996037609E-29" />
+      <entry key="M5" value="4.068613146759814E-12" />
+      <entry key="M10" value="3.5489728892932107E-6" />
+      <entry key="M15" value="4.063401321018835E-4" />
+      <entry key="M30" value="0.05964929242013671" />
+      <entry key="H1" value="0.9801059296524082" />
+      <entry key="H2" value="5.207148741858738" />
+      <entry key="H4" value="13.650056616438981" />
+      <entry key="D1" value="33.16011868414003" />
+      <entry key="W1" value="38.93445867827509" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4181622663229052" />
-      <entry key="MS500" value="3.162776764437865" />
-      <entry key="S2" value="7.981268317727728" />
-      <entry key="S5" value="12.654835119395475" />
-      <entry key="S10" value="17.79378039923746" />
-      <entry key="S30" value="24.660501851659912" />
-      <entry key="S60" value="27.125549763480166" />
-      <entry key="M2" value="28.507359401971915" />
-      <entry key="M5" value="29.63902042998672" />
-      <entry key="M10" value="37.0790295919741" />
-      <entry key="M15" value="56.409587059140044" />
-      <entry key="M30" value="160.88271732484094" />
-      <entry key="H1" value="455.0478524607775" />
-      <entry key="H2" value="1064.9200570003309" />
-      <entry key="H4" value="1946.0790073824319" />
-      <entry key="D1" value="3704.2926654126018" />
-      <entry key="W1" value="4200.154440917001" />
+      <entry key="MS100" value="0.9461969001941042" />
+      <entry key="MS500" value="1.1697406117768785" />
+      <entry key="S2" value="2.627885645096339" />
+      <entry key="S5" value="6.127639070182346" />
+      <entry key="S10" value="11.366248272646306" />
+      <entry key="S30" value="28.854022955397824" />
+      <entry key="S60" value="46.67092046835209" />
+      <entry key="M2" value="65.9938984606969" />
+      <entry key="M5" value="92.54600358302477" />
+      <entry key="M10" value="114.99448149421205" />
+      <entry key="M15" value="129.56738706250613" />
+      <entry key="M30" value="176.02017773253098" />
+      <entry key="H1" value="354.0918036511323" />
+      <entry key="H2" value="863.44550313029" />
+      <entry key="H4" value="1745.03834067948" />
+      <entry key="D1" value="3751.2875992259383" />
+      <entry key="W1" value="4355.791187114818" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -270,7 +269,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795098719487</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="SMall spacing">
+      <option name="closed" value="true" />
+      <created>1795102045214</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1795102045214</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -300,6 +307,7 @@
     <MESSAGE value="Add concurrent file access and document synchronization&#10;&#10;Added per-file readers-writers locks, threaded client handling, lock event logging, and configurable read/write delays. Expanded the README with architecture, locking policy, run instructions, and concurrency experiments. Updated server startup options and IDE workspace metadata." />
     <MESSAGE value="Updated README.md file" />
     <MESSAGE value="Document configurable server root directory&#10;&#10;Explain the `--root` option and show how to select a shared filesystem directory. Note that the server creates the directory if it does not exist. Update IDE workspace metadata." />
-    <option name="LAST_COMMIT_MESSAGE" value="Document configurable server root directory&#10;&#10;Explain the `--root` option and show how to select a shared filesystem directory. Note that the server creates the directory if it does not exist. Update IDE workspace metadata." />
+    <MESSAGE value="SMall spacing" />
+    <option name="LAST_COMMIT_MESSAGE" value="SMall spacing" />
   </component>
 </project>
