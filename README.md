@@ -217,6 +217,30 @@ The second writer should remain at `WAIT` until the first writer reaches
 `RELEASE`. The final file should contain the complete text from either writer
 but never a mixture.
 
+### The concurrent reader
+
+We want to verify that a reader cannot access the file while a writer is modifying it.
+
+Keep your server running with the 10000ms delay.
+
+1. Start Writer A:
+
+```powershell
+python main.py --port 5000 --script .\readers_writers_writer_a.txt
+```
+
+2. Approximately 2 seconds later, start a reader in another PowerShell tab:
+
+```powershell
+python main.py --port 5000 --script .\readers_writers_read.txt
+```
+
+3. Start Writer B in a third tab:
+
+```powershell
+python main.py --port 5000 --script .\readers_writers_writer_b.txt
+```
+
 ### Operations on different files
 
 Create an independent reader script or enter commands interactively while
