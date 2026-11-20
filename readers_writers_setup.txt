@@ -1,0 +1,6 @@
+# Run once before the readers-writers concurrency tests.
+create rw_shared.txt
+write rw_shared.txt initial-content
+create rw_other.txt
+write rw_other.txt independent-file-content
+quit

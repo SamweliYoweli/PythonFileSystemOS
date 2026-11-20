@@ -1,0 +1,3 @@
+# Writer test A: run at the same time as readers_writers_writer_b.txt.
+write rw_shared.txt content-written-by-client-a
+quit

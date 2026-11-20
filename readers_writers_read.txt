@@ -1,0 +1,4 @@
+# Readers-writers test: run this script in three terminals at the same time.
+# The server should be started with --delay 10000.
+read rw_shared.txt
+quit

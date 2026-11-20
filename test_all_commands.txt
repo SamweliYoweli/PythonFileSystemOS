@@ -1,0 +1,58 @@
+# Comprehensive command and error-handling test.
+# Run against a fresh export root because this script creates its own files.
+
+# Navigation and directory commands
+pwd
+ls
+mkdir command_test
+cd command_test
+pwd
+
+# File creation, writing, reading, and listing
+create original.txt
+write original.txt This is the original file content.
+read original.txt
+ls
+
+# Copy and move operations
+cp original.txt copied.txt
+read copied.txt
+mv copied.txt renamed.txt
+read renamed.txt
+
+# Nested directories and directory copying
+mkdir archive
+cp original.txt archive/archived.txt
+read archive/archived.txt
+cp archive archive_copy
+ls archive_copy
+read archive_copy/archived.txt
+
+# Expected errors: these should be reported without stopping the script
+create original.txt
+write missing.txt This write should fail.
+read missing.txt
+cp missing.txt missing_copy.txt
+mv missing.txt nowhere.txt
+rm missing.txt
+rm archive
+cp archive archive_copy
+mv archive archive_copy
+cd missing_directory
+read ../outside_file.txt
+cd ..
+
+# Deletion commands
+rm renamed.txt
+rm -r archive_copy
+rm -r archive
+
+# Verify the server still works after errors
+ls
+create recovery.txt
+write recovery.txt Error handling did not stop the client.
+read recovery.txt
+rm recovery.txt
+cd /
+pwd
+quit
