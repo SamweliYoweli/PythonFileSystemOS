@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31be3b62-8c6d-4717-9d1a-49874d63bcfc" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/readers_writers_writer_b.txt" beforeDir="false" afterPath="$PROJECT_DIR$/readers_writers_writer_b.txt" afterDir="false" />
-    </list>
+    <list default="true" id="31be3b62-8c6d-4717-9d1a-49874d63bcfc" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -43,61 +39,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000111309413449" />
-      <entry key="MS500" value="1.1646847635066935" />
-      <entry key="S2" value="3.2250088141077344" />
-      <entry key="S5" value="7.432759786025769" />
-      <entry key="S10" value="12.825662018912356" />
-      <entry key="S30" value="22.903731454266474" />
-      <entry key="S60" value="28.008020532878056" />
-      <entry key="M2" value="33.13091522637853" />
-      <entry key="M5" value="49.01482444046342" />
-      <entry key="M10" value="75.58707719913116" />
-      <entry key="M15" value="101.9467737323233" />
-      <entry key="M30" value="174.0349393866138" />
-      <entry key="H1" value="340.0361616811391" />
-      <entry key="H2" value="799.801058952616" />
-      <entry key="H4" value="1663.9359779475353" />
-      <entry key="D1" value="3802.3457585720075" />
-      <entry key="W1" value="4475.849712241817" />
+      <entry key="MS100" value="1.6523047502807164" />
+      <entry key="MS500" value="3.606758533917924" />
+      <entry key="S2" value="5.256951137314635" />
+      <entry key="S5" value="7.113848731822677" />
+      <entry key="S10" value="8.709559085933407" />
+      <entry key="S30" value="11.601145433874857" />
+      <entry key="S60" value="14.059616871689737" />
+      <entry key="M2" value="20.373856708121878" />
+      <entry key="M5" value="40.035914403383444" />
+      <entry key="M10" value="69.2813166908654" />
+      <entry key="M15" value="96.83185225022328" />
+      <entry key="M30" value="170.99381036457677" />
+      <entry key="H1" value="336.97123116269506" />
+      <entry key="H2" value="793.2938590974513" />
+      <entry key="H4" value="1656.422322084154" />
+      <entry key="D1" value="3808.7246641639877" />
+      <entry key="W1" value="4489.398610202163" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="2.0401920103238393E-146" />
-      <entry key="S60" value="1.4564531661086355E-73" />
-      <entry key="M2" value="4.311868453834829E-37" />
-      <entry key="M5" value="4.042781026404803E-15" />
-      <entry key="M10" value="1.1187153371549442E-7" />
-      <entry key="M15" value="4.0547833798044406E-5" />
-      <entry key="M30" value="0.01884274914693236" />
-      <entry key="H1" value="0.5508616032297685" />
-      <entry key="H2" value="3.903774527926336" />
-      <entry key="H4" value="11.818893628750413" />
-      <entry key="D1" value="32.37351117749231" />
-      <entry key="W1" value="38.80115679145362" />
+      <entry key="MS100" value="1.1595206713576549E-90" />
+      <entry key="MS500" value="1.0300438159303622E-18" />
+      <entry key="S2" value="3.1857663800711646E-5" />
+      <entry key="S5" value="0.015895916394426363" />
+      <entry key="S10" value="0.12607900853998794" />
+      <entry key="S30" value="0.5014345582024986" />
+      <entry key="S60" value="0.7081204404636957" />
+      <entry key="M2" value="0.8414989248143433" />
+      <entry key="M5" value="0.9333003445642275" />
+      <entry key="M10" value="0.9660747903032207" />
+      <entry key="M15" value="0.9772859018227338" />
+      <entry key="M30" value="1.0054592136474638" />
+      <entry key="H1" value="1.5159245966388306" />
+      <entry key="H2" value="4.796024134748837" />
+      <entry key="H4" value="12.657613175060757" />
+      <entry key="D1" value="33.29988485234661" />
+      <entry key="W1" value="39.78854499359119" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9201981795915615" />
-      <entry key="MS500" value="1.145684558280041" />
-      <entry key="S2" value="3.2100780333217216" />
-      <entry key="S5" value="7.419289652841213" />
-      <entry key="S10" value="12.814568369354435" />
-      <entry key="S30" value="22.897659959922013" />
-      <entry key="S60" value="28.004436391989806" />
-      <entry key="M2" value="33.12866459641048" />
-      <entry key="M5" value="49.01235369410646" />
-      <entry key="M10" value="75.58446447384486" />
-      <entry key="M15" value="101.94438579010831" />
-      <entry key="M30" value="174.05173868839472" />
-      <entry key="H1" value="340.58304815442926" />
-      <entry key="H2" value="803.6933758767243" />
-      <entry key="H4" value="1675.736359979014" />
-      <entry key="D1" value="3834.709714653681" />
-      <entry key="W1" value="4514.649188856347" />
+      <entry key="MS100" value="1.593101404866313" />
+      <entry key="MS500" value="3.5804889203823453" />
+      <entry key="S2" value="5.247881951321125" />
+      <entry key="S5" value="7.120615665931207" />
+      <entry key="S10" value="8.813309558839537" />
+      <entry key="S30" value="12.073868901371828" />
+      <entry key="S60" value="14.747225179197134" />
+      <entry key="M2" value="21.20276409571881" />
+      <entry key="M5" value="40.962524606341006" />
+      <entry key="M10" value="70.24270717123008" />
+      <entry key="M15" value="97.8052963413572" />
+      <entry key="M30" value="171.99648144739723" />
+      <entry key="H1" value="338.48291072755296" />
+      <entry key="H2" value="798.0784924246934" />
+      <entry key="H4" value="1669.0615533308987" />
+      <entry key="D1" value="3842.0149954410817" />
+      <entry key="W1" value="4529.18547268577" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -310,7 +306,23 @@
       <option name="project" value="LOCAL" />
       <updated>1795147915159</updated>
     </task>
-    <option name="localTasksCounter" value="20" />
+    <task id="LOCAL-00020" summary="Document writer waits for all readers&#10;&#10;Add README instructions for testing that a writer waits until all active readers release their locks. Update the second writer script to target a separate file and refresh IDE workspace metadata.">
+      <option name="closed" value="true" />
+      <created>1795148527985</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1795148527985</updated>
+    </task>
+    <task id="LOCAL-00021" summary="Updated the readers_writers_writer_b.txt">
+      <option name="closed" value="true" />
+      <created>1795148619825</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1795148619825</updated>
+    </task>
+    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -344,6 +356,8 @@
     <MESSAGE value="Update command and concurrency test scripts&#10;&#10;Add scripts for comprehensive command and error handling coverage and readers-writers concurrency scenarios. Remove the standalone fragmented protocol check and update IDE workspace metadata." />
     <MESSAGE value="Document concurrent reader behavior&#10;&#10;Add README instructions for running a reader alongside writers. Update IDE workspace metadata." />
     <MESSAGE value="Document simultaneous writes to separate files&#10;&#10;Add README instructions for testing concurrent writes to different files. Update IDE workspace metadata." />
-    <option name="LAST_COMMIT_MESSAGE" value="Document simultaneous writes to separate files&#10;&#10;Add README instructions for testing concurrent writes to different files. Update IDE workspace metadata." />
+    <MESSAGE value="Document writer waits for all readers&#10;&#10;Add README instructions for testing that a writer waits until all active readers release their locks. Update the second writer script to target a separate file and refresh IDE workspace metadata." />
+    <MESSAGE value="Updated the readers_writers_writer_b.txt" />
+    <option name="LAST_COMMIT_MESSAGE" value="Updated the readers_writers_writer_b.txt" />
   </component>
 </project>
